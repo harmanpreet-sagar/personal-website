@@ -5,12 +5,13 @@ import { useEffect, useState } from 'react'
 
 // Keep each line under about 40 characters so it stays on one line.
 const ROLES = [
-  'flight software for a CubeSat.',
-  'build pipelines for chip-design tools.',
-  'an F1 replay that ranks every battle.',
-  'checks that catch AI misquoting sources.',
-  'forecasts for planes on the runway.',
-  'local AI that reads course outlines.',
+  'code that will fly on a CubeSat.',
+  'an F1 replay that finds the real fights.',
+  'a misquote detector for AI.',
+  'gates that cut broken builds by 90%.',
+  'AI that plays air traffic controller.',
+  'satellite films of 40 years of change.',
+  'AI that pulls every deadline from a PDF.',
 ]
 
 // Shown instead of the animation when the visitor prefers reduced motion.
@@ -68,7 +69,7 @@ export default function Hero() {
           <br />
           Singh Sagar<span className="hero-dot">.</span>
         </h1>
-        <p className="hero-typed" aria-label="I build flight software for a CubeSat, build pipelines for chip-design tools, an F1 replay that ranks every battle, checks that catch AI misquoting sources, forecasts for planes on the runway, and local AI that reads course outlines.">
+        <p className="hero-typed" aria-label="I build code that will fly on a CubeSat, an F1 replay that finds the real fights, a misquote detector for AI, gates that cut broken builds by 90%, AI that plays air traffic controller, satellite films of 40 years of change, and AI that pulls every deadline from a PDF.">
           <span aria-hidden="true">
             I build <strong>{typed}</strong>
             <span className="hero-caret" />
