@@ -297,6 +297,11 @@ export default function RunwayZeroCaseStudy() {
             right. When the data is old, a better forecaster does not help much, which is exactly
             the situation the game is meant to train for.
           </p>
+          <p>
+            Eight people played it during the hackathon, and many of them got rounds wrong, which is
+            what a training game should do. We did not save their scores, so there is no
+            human-versus-AI number to report.
+          </p>
         </section>
 
         <section className="cs-section">

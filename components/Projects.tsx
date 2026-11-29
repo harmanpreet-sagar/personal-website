@@ -57,7 +57,7 @@ interface Project {
       description: 'Controller-training game on real recorded Boston Logan surface traffic: the replay freezes as a vehicle holds short of a runway, you call CLEAR or HOLD with a confidence, and an ML player makes the same call before the recording reveals what really happened. A Python pipeline injects surveillance faults for Fog mode and forecasts aircraft with constant-velocity, Kalman-filter and LightGBM-corrected models; both players are scored by Brier score. Built with Harnoor Sagar at HackRPI 2026, where it won Best In The Clouds Hack among 80 teams.',
       highlights: [
         { value: '20', label: 'puzzles from real tracks' },
-        { value: '3', label: 'modes incl. Fog' },
+        { value: '8', label: 'playtesters' },
         { value: '40', label: 'tests in CI' }
       ],
       tech: ['Python', 'NumPy', 'pandas', 'scikit-learn', 'LightGBM', 'Kalman Filter', 'Gemini API', 'JSON Schema', 'pytest', 'Next.js', 'React', 'TypeScript', 'Vercel', 'GitHub Actions'],
@@ -91,6 +91,25 @@ interface Project {
       devpostUrl: 'https://devpost.com/software/earth-memories',
       caseStudyUrl: '/projects/revisit',
       featured: true
+    },
+    {
+      title: 'CAS Course Optimization',
+      summary: 'Capstone: local LLMs pull deadlines and weights out of course-outline PDFs. I benchmarked three models on a GPU server and built the extraction module that traces every value back to its page.',
+      image: '/images/projects/cas-card.webp',
+      imageAlt: 'Team wireframe of the outline review screen: extracted assessments with dates, weights and the PDF page each one came from',
+      imageFit: 'cover',
+      imagePosition: 'top left',
+      subtitle: 'Local-LLM Course Outline Extraction (Capstone)',
+      description: 'Four-person capstone that checks CAS course outlines for clustered deadlines and policy gaps, running on local models because outlines cannot leave department servers. I built the evaluation harness, scored Gemma 4, Qwen3 and Llama 3.2 against 44 hand-labelled items on a shared H100 server, red-teamed them with prompt injection, and built the backend extraction module: five schema-checked model calls, with every value traced to its source page.',
+      highlights: [
+        { value: '30 to 42', label: 'of 44 items extracted' },
+        { value: '3', label: 'local LLMs benchmarked' },
+        { value: '25', label: 'extraction tests' }
+      ],
+      tech: ['Python', 'FastAPI', 'Ollama', 'Gemma 4', 'JSON Schema', 'PyMuPDF', 'pytest', 'NVIDIA H100', 'GitHub Actions'],
+      emoji: '📅',
+      githubUrl: 'https://github.com/shivyam/cas-course-optimization',
+      caseStudyUrl: '/projects/cas-course-optimization'
     },
     {
       title: 'SCEMAS',

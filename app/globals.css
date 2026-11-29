@@ -2014,6 +2014,14 @@ section.cs-section {
   font-weight: 500;
 }
 
+/* On phones every line wraps to two, so reserve both lines and the buttons below
+   do not jump while a line is typed and deleted. */
+@media (max-width: 600px) {
+  .hero-typed {
+    min-height: 3.4em;
+  }
+}
+
 .hero-caret {
   display: inline-block;
   width: 0.55em;

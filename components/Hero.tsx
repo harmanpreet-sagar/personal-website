@@ -3,27 +3,32 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
+// Keep each line under about 40 characters so it stays on one line.
 const ROLES = [
-  'flight software for a CubeSat.',
-  'CI that cuts broken builds by 90%.',
-  'an F1 replay that spots who is really racing.',
-  'AI agents that refuse to make things up.',
-  'ML that out-forecasts a Kalman filter.',
-  'checks that catch LLMs misquoting their sources.',
+  'code that will fly on a CubeSat.',
+  'an F1 replay that finds the real fights.',
+  'a misquote detector for AI.',
+  'gates that cut broken builds by 90%.',
+  'AI that plays air traffic controller.',
+  'satellite films of 40 years of change.',
+  'AI that pulls every deadline from a PDF.',
 ]
+
+// Shown instead of the animation when the visitor prefers reduced motion.
+const SUMMARY = 'software for satellites, chips, F1, runways and AI.'
 
 function useTypedRoles() {
   const [state, setState] = useState({ i: 0, len: 0, phase: 'type' as 'type' | 'hold' | 'del', hold: 0 })
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setState({ i: 0, len: ROLES[0].length, phase: 'hold', hold: Infinity })
+      setState({ i: -1, len: 0, phase: 'hold', hold: Infinity })
       return
     }
     const t = setInterval(() => {
       setState((s) => {
         const role = ROLES[s.i]
-        if (s.phase === 'type') return s.len < role.length ? { ...s, len: s.len + 1 } : { ...s, phase: 'hold', hold: 40 }
+        if (s.phase === 'type') return s.len < role.length ? { ...s, len: s.len + 1 } : { ...s, phase: 'hold', hold: 55 }
         if (s.phase === 'hold') return s.hold > 0 ? { ...s, hold: s.hold - 1 } : { ...s, phase: 'del' }
         return s.len > 0 ? { ...s, len: s.len - 1 } : { i: (s.i + 1) % ROLES.length, len: 0, phase: 'type', hold: 0 }
       })
@@ -31,7 +36,7 @@ function useTypedRoles() {
     return () => clearInterval(t)
   }, [])
 
-  return ROLES[state.i].slice(0, state.len)
+  return state.i < 0 ? SUMMARY : ROLES[state.i].slice(0, state.len)
 }
 
 const LINKS = [
@@ -64,7 +69,7 @@ export default function Hero() {
           <br />
           Singh Sagar<span className="hero-dot">.</span>
         </h1>
-        <p className="hero-typed" aria-label="I build software for satellites, chip verification, F1 race replays, and trustworthy AI.">
+        <p className="hero-typed" aria-label="I build code that will fly on a CubeSat, an F1 replay that finds the real fights, a misquote detector for AI, gates that cut broken builds by 90%, AI that plays air traffic controller, satellite films of 40 years of change, and AI that pulls every deadline from a PDF.">
           <span aria-hidden="true">
             I build <strong>{typed}</strong>
             <span className="hero-caret" />
