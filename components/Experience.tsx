@@ -17,11 +17,11 @@ const experiences: ExperienceItem[] = [
     company: 'McMaster University, McSCert',
     logo: '/images/logos/official/mcscert-stack.webp',
     date: 'Sept 2026 — Present',
-    description: 'Building an LLM pipeline that turns the safety claims in AI model cards, and the quotes behind them, into jPipe justification diagrams. Traced every failed quote check on the GPT-5 system card and built a quote matcher a paraphrase can’t pass.',
+    description: 'Checking whether the quotes an LLM pulls from AI model cards really say what the card says. Traced every failed quote check on the GPT-5 system card, then designed and built a quote-matching chain (word diff, meaning guards, NLI) that gets all 467 test quotes right, where the old fuzzy checker got 448.',
     metrics: [
-      { value: '187', label: 'LLM-extracted quotes checked' },
-      { value: '7 of 7', label: 'failures diagnosed' },
-      { value: '21', label: 'pytest tests' }
+      { value: '467 of 467', label: 'test quotes decided correctly' },
+      { value: '2.7%', label: 'true hallucination rate, not 3.7%' },
+      { value: '116', label: 'pytest tests' }
     ]
   },
   {
