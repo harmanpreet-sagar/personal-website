@@ -11,6 +11,7 @@ interface Project {
     emoji: string
     githubUrl: string
     demoUrl?: string
+    websiteUrl?: string
     devpostUrl?: string
     caseStudyUrl?: string
     image?: string
@@ -93,14 +94,34 @@ interface Project {
       featured: true
     },
     {
-      title: 'CAS Course Optimization',
-      summary: 'Capstone: local LLMs pull deadlines and weights out of course-outline PDFs. I benchmarked three models on a GPU server and built the extraction module that traces every value back to its page.',
+      title: 'JobBot',
+      summary: 'Discord bot that watches 254 job boards and Big Tech career sites and posts new internship and new grad tech roles in Canada, the US and the UK within minutes, screening each posting for the visa rules that matter to Canadian citizens. Runs 24/7 for $0 on Oracle Cloud.',
+      image: '/images/projects/jobbot-moose.webp',
+      imageAlt: 'JobBot logo: a moose in a graduation cap with a laptop',
+      imageFit: 'contain',
+      imagePosition: 'center',
+      subtitle: 'Discord Alerts for Internship and New Grad Roles',
+      description: 'An asynchronous Python bot that checks 245 company job boards on six hiring platforms, six Big Tech career sites and three community lists, keeps only recent entry-level tech roles, screens US and UK postings for sponsorship, citizenship and clearance rules, and posts each job once to Discord with a role ping. A rule-based location parser agrees with SimplifyJobs’ own labels on about 99% of 71,844 real location strings, and adaptive paging cut a Workday check from 1,133 to 205 seconds with no failures. Built for me and a friend, open source and self-hostable.',
+      highlights: [
+        { value: '254', label: 'sources watched' },
+        { value: '1,133 to 205 s', label: 'Workday check' },
+        { value: '488', label: 'tests in CI' }
+      ],
+      tech: ['Python', 'asyncio', 'aiohttp', 'SQLite', 'discord.py', 'Discord webhooks', 'pytest', 'GitHub Actions', 'Oracle Cloud', 'systemd'],
+      emoji: '🍁',
+      githubUrl: 'https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot',
+      websiteUrl: 'https://jobbot-ca.vercel.app/',
+      caseStudyUrl: '/projects/jobbot'
+    },
+    {
+      title: 'ASSURE',
+      summary: 'Capstone accreditation and scheduling app: local LLMs pull deadlines and weights out of course-outline PDFs. I benchmarked three models on a GPU server and built the extraction module that traces every value back to its page.',
       image: '/images/projects/cas-card.webp',
       imageAlt: 'Team wireframe of the outline review screen: extracted assessments with dates, weights and the PDF page each one came from',
       imageFit: 'cover',
       imagePosition: 'top left',
-      subtitle: 'Local-LLM Course Outline Extraction (Capstone)',
-      description: 'Four-person capstone that checks CAS course outlines for clustered deadlines and policy gaps, running on local models because outlines cannot leave department servers. I built the evaluation harness, scored Gemma 4, Qwen3 and Llama 3.2 against 44 hand-labelled items on a shared H100 server, red-teamed them with prompt injection, and built the backend extraction module: five schema-checked model calls, with every value traced to its source page.',
+      subtitle: 'Accreditation and Scheduling Support (Capstone)',
+      description: 'ASSURE (Accreditation and Scheduling Support for Undergraduate Review and Evaluation) is a four-person capstone that checks CAS course outlines for clustered deadlines and policy gaps, running on local models because outlines cannot leave department servers. I built the evaluation harness, scored Gemma 4, Qwen3 and Llama 3.2 against 44 hand-labelled items on a shared H100 server, red-teamed them with prompt injection, and built the backend extraction module: five schema-checked model calls, with every value traced to its source page.',
       highlights: [
         { value: '30 to 42', label: 'of 44 items extracted' },
         { value: '3', label: 'local LLMs benchmarked' },
@@ -109,7 +130,26 @@ interface Project {
       tech: ['Python', 'FastAPI', 'Ollama', 'Gemma 4', 'JSON Schema', 'PyMuPDF', 'pytest', 'NVIDIA H100', 'GitHub Actions'],
       emoji: '📅',
       githubUrl: 'https://github.com/shivyam/cas-course-optimization',
-      caseStudyUrl: '/projects/cas-course-optimization'
+      caseStudyUrl: '/projects/assure'
+    },
+    {
+      title: 'HDFS Log Anomaly Detection',
+      summary: 'Course project comparing four models at spotting failed sessions in 575k HDFS log sessions. I built and tuned the unsupervised DeepLog-style LSTM in PyTorch on an H100 and wrote the team’s error analysis, which found the LSTM and Isolation Forest miss almost entirely different anomalies.',
+      image: '/images/projects/hdfs-errors-by-length.webp',
+      imageAlt: 'Bar charts of anomalies missed and normal sessions flagged by session length, for Isolation Forest and the DeepLog LSTM',
+      imageFit: 'contain',
+      imagePosition: 'center',
+      subtitle: 'Supervised vs. Unsupervised Models (Course Project)',
+      description: 'Three-person SFWRENG 4AL3 project detecting anomalous HDFS block sessions with logistic regression, XGBoost, Isolation Forest and a DeepLog-style LSTM on one shared split. I owned the LSTM end to end: an end-of-session token, a most-surprising-event score that gets 3.7x the F1 of the original DeepLog rule, an 18-setting search on an NVIDIA H100 that lifted test F1 from 0.553 to 0.613, 5-fold cross-validation and bootstrap confidence intervals. The supervised models still win on this dataset; my error analysis shows why, and that the LSTM and Isolation Forest share only 1 of their roughly 800 misses each.',
+      highlights: [
+        { value: '0.553 to 0.613', label: 'LSTM test F1 after tuning' },
+        { value: '3.7x', label: 'F1 of the original DeepLog rule' },
+        { value: '1', label: 'miss shared with Isolation Forest' }
+      ],
+      tech: ['Python', 'PyTorch', 'LSTM', 'NumPy', 'scikit-learn', 'pytest', 'NVIDIA H100'],
+      emoji: '📜',
+      githubUrl: 'https://github.com/Aditya-Tripuraneni/ml-log-anomaly-hdfs',
+      caseStudyUrl: '/projects/hdfs-log-anomaly'
     },
     {
       title: 'SCEMAS',
@@ -326,6 +366,22 @@ interface Project {
                 <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
               Live Demo
+            </a>
+          )}
+          {project.websiteUrl && (
+            <a
+              href={project.websiteUrl}
+              className="project-link-btn project-link-demo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {/* Globe icon */}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+              </svg>
+              Website
             </a>
           )}
           <a

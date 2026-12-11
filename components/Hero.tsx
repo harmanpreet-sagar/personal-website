@@ -12,6 +12,7 @@ const ROLES = [
   'AI that plays air traffic controller.',
   'satellite films of 40 years of change.',
   'AI that pulls every deadline from a PDF.',
+  'a bot that pings us when new jobs drop.',
 ]
 
 // Shown instead of the animation when the visitor prefers reduced motion.
