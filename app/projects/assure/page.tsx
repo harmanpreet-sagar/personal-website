@@ -4,7 +4,7 @@ import BackgroundElements from '@/components/BackgroundElements'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'CAS Course Optimization case study | Harmanpreet Singh Sagar',
+  title: 'ASSURE case study | Harmanpreet Singh Sagar',
   description:
     'A capstone that reads course outlines with local LLMs: how I measured three models before trusting any of them, ran them on a shared GPU server, red-teamed them with prompt injection, and built an extraction module that traces every value back to its page.',
 }
@@ -107,7 +107,7 @@ function Figure({ src, alt, caption, width = 1600, height = 1000 }: { src: strin
   )
 }
 
-export default function CasCourseOptimizationCaseStudy() {
+export default function AssureCaseStudy() {
   return (
     <>
       <BackgroundElements />
@@ -117,13 +117,13 @@ export default function CasCourseOptimizationCaseStudy() {
       </header>
 
       <main className="container cs">
-        <p className="cs-kicker">Case study &middot; CAS Course Optimization &middot; Capstone, 2026 to 2027</p>
+        <p className="cs-kicker">Case study &middot; ASSURE &middot; Capstone, 2026 to 2027</p>
         <h1 className="cs-title">Can a small model on a department server read a course outline?</h1>
         <p className="cs-lede">
           Every term, each course in McMaster&rsquo;s Department of Computing and Software gets an
           outline written independently by its instructor, so midterms pile up in the same weeks and staff check
-          policy and accreditation requirements by hand. Our four-person capstone team is building a
-          system that reads the outlines, finds every deadline and weight, and flags the clashes and
+          policy and accreditation requirements by hand. Our four-person capstone team is building ASSURE (Accreditation and
+          Scheduling Support for Undergraduate Review and Evaluation), a system that reads the outlines, finds every deadline and weight, and flags the clashes and
           gaps. Outlines cannot be sent to a cloud AI service, so it has to run on local models. My
           part is the AI: measuring which model can be trusted, and building the module that does the
           extraction. My teammates Shivya Mehta, Vanessa Lai and Anindita Bornomala lead the web app,

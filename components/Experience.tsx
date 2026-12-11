@@ -13,24 +13,24 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    role: 'Research Assistant, jPipe (Part-time)',
-    company: 'McMaster University, McSCert',
-    logo: '/images/logos/official/mcscert-stack.webp',
-    date: 'Sept 2026 — Present',
-    description: 'Checking whether the quotes an LLM pulls from AI model cards really say what the card says. Traced every failed quote check on the GPT-5 system card, then designed and built a quote-matching chain (word diff, meaning guards, NLI) that gets all 467 test quotes right, where the old fuzzy checker got 448.',
-    metrics: [
-      { value: '467 of 467', label: 'test quotes decided correctly' },
-      { value: '2.7%', label: 'true hallucination rate, not 3.7%' },
-      { value: '116', label: 'pytest tests' }
-    ]
-  },
-  {
     role: 'Events Executive',
     company: 'DeltaHacks',
     logo: '/images/logos/official/deltahacks.webp',
     date: 'June 2026 — Present',
     description: 'Running DeltaHacks events, from high school outreach and an October resume roast to events at the hackathon itself.',
     metrics: []
+  },
+  {
+    role: 'Research Assistant, jPipe (Part-time)',
+    company: 'McMaster University, McSCert',
+    logo: '/images/logos/official/mcscert-stack.webp',
+    date: 'Sept 2026 — Dec 2026',
+    description: 'Checked whether the quotes an LLM pulls from AI model cards really say what the card says. Traced every failed quote check on the GPT-5 system card, then designed, built and merged a quote-matching chain (word diff, meaning guards, NLI) that gets all 467 test quotes right, where the old fuzzy checker got 448, and refactored it into a Template Method design with pluggable per-paper guards before handing it over.',
+    metrics: [
+      { value: '467 of 467', label: 'test quotes decided correctly' },
+      { value: '2.7%', label: 'true hallucination rate, not 3.7%' },
+      { value: '112', label: 'pytest tests' }
+    ]
   },
   {
     role: 'Firmware Specialist, PRESET CubeSat',
