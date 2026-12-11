@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 const stats = [
   { value: '575k', label: 'HDFS block sessions, 2.93% anomalous' },
-  { value: '0.553 to 0.613', label: 'LSTM test F1 after tuning on an H100' },
-  { value: '3.7x', label: 'the F1 of the original DeepLog rule' },
+  { value: '0.613', label: 'LSTM test F1 after H100 tuning, up from 0.553' },
+  { value: '3.7x', label: 'F1 versus the original DeepLog rule' },
   { value: '1', label: 'miss shared by the two unsupervised models' },
 ]
 
