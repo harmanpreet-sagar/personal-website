@@ -148,7 +148,8 @@ interface Project {
       ],
       tech: ['Python', 'PyTorch', 'LSTM', 'NumPy', 'scikit-learn', 'pytest', 'NVIDIA H100'],
       emoji: '📜',
-      githubUrl: 'https://github.com/Aditya-Tripuraneni/ml-log-anomaly-hdfs'
+      githubUrl: 'https://github.com/Aditya-Tripuraneni/ml-log-anomaly-hdfs',
+      caseStudyUrl: '/projects/hdfs-log-anomaly'
     },
     {
       title: 'SCEMAS',
