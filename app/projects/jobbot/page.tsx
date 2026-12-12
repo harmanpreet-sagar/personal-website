@@ -12,7 +12,7 @@ const stats = [
   { value: '254', label: 'job boards, career sites and lists watched' },
   { value: '99.3%', label: 'agreement on 71,844 real location strings' },
   { value: '5.5x', label: 'faster Workday check, failures 20 to 0' },
-  { value: '488', label: 'tests in CI, on a $0 server' },
+  { value: '67%', label: 'of shared jobs posted before another bot' },
 ]
 
 const sources = [
@@ -256,9 +256,19 @@ export default function JobBotCaseStudy() {
             Then it ran on a cloud server, where Workday throttles far harder than on a home connection, and
             the status channel filled with alerts saying companies had failed five checks in a row. They had
             not moved anywhere; they were rate limited. So a rate limit is no longer a failure: the whole
-            cluster pauses for 20 minutes and is retried next cycle, no source can raise an alert for one,
-            and Workday is checked hourly instead of every 15 minutes. Workday jobs can arrive up to an hour
-            late, but they arrive.
+            cluster pauses instead of raising an alert, and Workday is checked hourly instead of every 15
+            minutes.
+          </p>
+          <p>
+            That was not the end of it. On the first full day only 2 posts came straight from Workday; the
+            banks and chipmakers on it mostly reached us through the SimplifyJobs list instead. The searches
+            still went out in bursts: 28 companies share one cluster, searched a second apart, with quick
+            retries after each refusal, and the cool-down ended before the next hourly check. Now searches on
+            a cluster are 8 seconds apart, a refusal stops that cluster instead of being retried, and the
+            cool-down outlasts the hour. Workday&rsquo;s planned maintenance, which redirects every request to
+            a maintenance page, also counts as a pause instead of 71 broken sources. Whether the server&rsquo;s
+            address itself is blocked is still being confirmed; if it is, the fallback is checking Workday
+            directly only for Canadian companies.
           </p>
         </section>
 
@@ -273,16 +283,34 @@ export default function JobBotCaseStudy() {
             start-up message, a daily summary at 7 pm and an alert when a source is genuinely broken.
           </p>
           <p>
-            488 offline tests run on GitHub Actions on Python 3.10 and 3.12 for every push: the filters, the
+            523 offline tests run on GitHub Actions on Python 3.10 and 3.12 for every push: the filters, the
             duplicate keys, the iCIMS parser, the rate-limit cool-down, the command&rsquo;s size limits and
             every source entry. It is open source, with a project website and a setup guide for running your
-            own copy in about 30 minutes. In its first hour on the server it posted 13 jobs, and so far it has often surfaced a
-            posting about two hours before the job feeds in other Discord servers I follow.
+            own copy in about 30 minutes.
           </p>
         </section>
 
         <section className="cs-section">
-          <h2>7. What went wrong along the way</h2>
+          <h2>7. Day one, against another bot</h2>
+          <p>
+            Our server already had a third-party job bot, so after the first full day I compared every post the
+            two made, job by job. JobBot posted about 127 jobs to the other bot&rsquo;s 47. Of the 21 jobs both
+            posted, JobBot was first on 14, by between 41 minutes and 4.7 hours. The other bot was first on 6,
+            and every one of those reached JobBot through the SimplifyJobs list on GitHub, which seems to update
+            hours after Simplify&rsquo;s own site. It also posted 25 jobs JobBot missed, mostly US roles.
+          </p>
+          <p>
+            The comparison was more useful for what JobBot should not have posted. A US flight-software role
+            needing US citizenship went out as &ldquo;sponsorship unknown&rdquo;, because community-list jobs have
+            no description to check. UK apprenticeships, terms that had already started, &ldquo;returning interns
+            only&rdquo;, PhD-only roles, a Software Engineer III whose level was only in the link, and four copies of
+            one job, one per campus, all got through. Now a US job from a list is checked against its own page
+            before it posts, and the filters drop each of those cases, all with tests.
+          </p>
+        </section>
+
+        <section className="cs-section">
+          <h2>8. What went wrong along the way</h2>
           <div className="cs-bugs">
             {snags.map((b) => (
               <div key={b.title} className="cs-bug">
@@ -294,13 +322,14 @@ export default function JobBotCaseStudy() {
         </section>
 
         <section className="cs-section">
-          <h2>8. Limits and what comes next</h2>
+          <h2>9. Limits and what comes next</h2>
           <p>
             It has two users, my friend and me, and it was built over two days, so real use will keep
-            finding cases the filters miss: &ldquo;Business Developer Intern&rdquo; passes the role check on
-            the word &ldquo;developer&rdquo;, and general mechanical engineering titles still get in. Some
-            employers use platforms the bot cannot read, and Meta, Tesla and Uber block automated reading, so
-            those jobs only arrive through the community lists. Ideas for later: marking a post closed when the
+            finding cases the filters miss; the day-one review alone produced eight new rules. Workday from the
+            cloud server is still being confirmed, and jobs that only reach the bot through the SimplifyJobs
+            list can arrive hours after other feeds. Some employers use platforms the bot cannot read, and
+            Meta, Tesla and Uber block automated reading, so those jobs only arrive through the community
+            lists. Ideas for later: marking a post closed when the
             job comes down, keyword alerts by direct message, and more search options for the command.
           </p>
         </section>
