@@ -105,7 +105,7 @@ interface Project {
       highlights: [
         { value: '254', label: 'sources watched' },
         { value: '1,133 to 205 s', label: 'Workday check' },
-        { value: '488', label: 'tests in CI' }
+        { value: '2.7x', label: 'jobs posted vs another bot' }
       ],
       tech: ['Python', 'asyncio', 'aiohttp', 'SQLite', 'discord.py', 'Discord webhooks', 'pytest', 'GitHub Actions', 'Oracle Cloud', 'systemd'],
       emoji: '🍁',
