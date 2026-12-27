@@ -1819,6 +1819,8 @@ section.cs-section {
 
 .cs-figure figcaption {
   font-size: 0.85rem;
+  text-align: center;
+  text-wrap: balance;
   opacity: 0.65;
   margin-top: 0.6rem;
 }
@@ -3078,4 +3080,10 @@ html {
   .experience-logo {
     justify-self: start;
   }
+}
+
+/* Space between a figure caption and the text after it */
+.cs-section .cs-figure + p,
+.cs-section .cs-figure + ul {
+  margin-top: 1.5rem;
 }

@@ -64,7 +64,7 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="hero-content">
-        <p className="hero-kicker">SOFTWARE ENGINEER &middot; McMASTER &apos;27</p>
+        <p className="hero-kicker">SOFTWARE ENGINEER &middot; McMASTER &apos;28</p>
         <h1>
           Harmanpreet
           <br />
@@ -96,7 +96,7 @@ export default function Hero() {
         </div>
         <p className="hero-availability">
           <span className="hero-availability-dot" aria-hidden="true" />
-          Open to new grad roles from May 2027
+          Open to 2027 internships and co-ops
         </p>
       </div>
       <div className="hero-image">

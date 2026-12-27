@@ -8,8 +8,8 @@ const recognition = [
 ]
 
 const status = [
-  { label: 'Graduating', title: 'June 2027', detail: 'Software Engineering at McMaster, 3.83 GPA' },
-  { label: 'Looking for', title: 'New grad roles from May 2027', detail: 'Based in Ontario, Canada' },
+  { label: 'Graduating', title: 'June 2028', detail: 'Software Engineering at McMaster, 3.83 GPA' },
+  { label: 'Looking for', title: '2027 internships and co-ops', detail: 'Based in Ontario, Canada' },
   {
     label: 'Off the clock',
     title: 'Cricket, F1 and the Maple Leafs',

@@ -9,7 +9,7 @@ interface Project {
     award?: string
     tech: string[]
     emoji: string
-    githubUrl: string
+    githubUrl?: string
     demoUrl?: string
     websiteUrl?: string
     devpostUrl?: string
@@ -152,23 +152,42 @@ interface Project {
       caseStudyUrl: '/projects/hdfs-log-anomaly'
     },
     {
+      title: 'The Village at Glencliff',
+      summary: 'New website for a Nashville nonprofit that houses people recovering after a hospital stay. I recommended Webflow so its staff could run the site without a developer, then built 3 of the 8 main pages from Figma.',
+      image: '/images/projects/tvg-contact.webp',
+      imageAlt: 'Contact Us page built for The Village at Glencliff, with buttons to the FAQs and referrals above a contact form',
+      imageFit: 'cover',
+      imagePosition: 'top',
+      subtitle: 'Nonprofit Client Website (Develop for Good)',
+      description: 'A 16-week client engagement through Develop for Good. I compared custom code, WordPress, Wix and Webflow, recommended Webflow because the client has no technical staff, built the About Us, Referrals and Contact Us pages from Figma for desktop, tablet and mobile, and wrote step-by-step Notion guides so staff can edit them. Handed off to the client in August 2026.',
+      highlights: [
+        { value: '3 of 8', label: 'main pages built' },
+        { value: '4', label: 'build options compared' },
+        { value: '~10', label: 'people in user testing' }
+      ],
+      tech: ['Webflow', 'Webflow CMS', 'Custom CSS', 'Figma', 'Notion', 'Microsoft Forms'],
+      emoji: '🏡',
+      caseStudyUrl: '/projects/village-at-glencliff'
+    },
+    {
       title: 'SCEMAS',
-      summary: 'Full-stack IoT monitoring with MQTT ingestion, alert thresholds, and live SSE alerts to a React dashboard. Team lead on a 5-person build.',
-      image: '/images/projects/scemas.webp',
-      imageAlt: 'SCEMAS landing page for the environmental monitoring platform',
+      summary: 'Live monitoring for city air, noise and climate data. I led a team of five and built the alert rules from database to screen, role-based access, encrypted sensor messaging and the deployment pipeline.',
+      image: '/images/projects/scemas-dashboard.webp',
+      imageAlt: 'SCEMAS operator dashboard: zone map, active rules by severity, metric history, current air quality gauge and pipeline health',
       imageFit: 'cover',
       imagePosition: 'top left',
       subtitle: 'Smart City Environmental Monitoring & Alert System',
-      description: 'Full-stack IoT monitoring platform with real-time MQTT ingestion, configurable alert thresholds, and SSE-streamed live alerts to a React dashboard. Team lead on a 5-person build spanning 5 subsystems, personally owning Threshold Management and the API Facade while debugging and integrating across the rest.',
+      description: 'Simulated sensors publish air quality, noise, temperature and humidity over MQTT; the system validates each reading, checks it against alert rules and streams live alerts to an operator dashboard, with a public summary for each zone. As team lead of five I built the alert rules feature (7 API endpoints, rules table, edit form, severity chart and a change log), JWT role-based access, the TLS-encrypted message broker, and a Docker Compose deployment with a 4-job CI pipeline. Teammates built live alerts and the public API, data validation, accounts and data summaries.',
       highlights: [
-        { label: '⚡ Real-time SSE Alerts' },
-        { label: '🐳 Docker Compose' },
-        { label: '👥 Team Lead, 5-Person Team' }
+        { value: '7', label: 'alert-rule API endpoints' },
+        { value: '23 of 47', label: 'backend tests written' },
+        { value: '5', label: 'person team, as lead' }
       ],
-      tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'MQTT', 'Docker', 'JWT', 'Twilio', 'Tailwind CSS'],
+      tech: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Supabase', 'MQTT', 'TLS', 'JWT', 'Leaflet', 'Recharts', 'Docker Compose', 'GitHub Actions', 'pytest'],
       emoji: '🌿',
       githubUrl: 'https://github.com/harmanpreet-sagar/sfwreng-3a04-group6-t01-scemas',
-      demoUrl: 'https://sfwreng-3a04-group6-t01-scemas.vercel.app'
+      demoUrl: 'https://sfwreng-3a04-group6-t01-scemas.vercel.app',
+      caseStudyUrl: '/projects/scemas'
     },
     {
       title: 'RBC-BizConnect',
@@ -384,18 +403,20 @@ interface Project {
               Website
             </a>
           )}
-          <a
-            href={project.githubUrl}
-            className="project-link-btn project-link-github"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* GitHub mark */}
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-            GitHub
-          </a>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              className="project-link-btn project-link-github"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {/* GitHub mark */}
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              GitHub
+            </a>
+          )}
           {project.devpostUrl && (
             <a
               href={project.devpostUrl}
