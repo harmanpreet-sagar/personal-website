@@ -1,30 +1,40 @@
 import type { Metadata } from 'next'
-import { Source_Serif_4, DM_Sans, JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const sourceSerif = Source_Serif_4({
-  subsets: ['latin'],
-  weight: ['400', '600'],
+// Fonts live in app/fonts so the build never has to download them from Google.
+const sourceSerif = localFont({
+  src: [
+    { path: './fonts/source-serif-4-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/source-serif-4-600.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-source-serif',
+  adjustFontFallback: 'Times New Roman',
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: './fonts/jetbrains-mono-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/jetbrains-mono-500.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-mono',
+  adjustFontFallback: false,
 })
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const dmSans = localFont({
+  src: [
+    { path: './fonts/dm-sans-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/dm-sans-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/dm-sans-600.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-dm-sans',
 })
 
 export const metadata: Metadata = {
   title: 'Harmanpreet Singh Sagar | Software Engineer',
-  description: 'Final-year Software Engineering student at McMaster building flight software, chip-verification tooling, F1 race replays, and AI agents that check their sources.',
+  description: 'Software Engineering co-op student at McMaster building flight software, chip-verification tooling, F1 race replays, and AI agents that check their sources.',
 }
 
 export default function RootLayout({

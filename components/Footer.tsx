@@ -21,7 +21,7 @@ export default function Footer() {
           Let&apos;s talk<span className="hero-dot">.</span>
         </h2>
         <p className="footer-text">
-          Hiring for a May 2027 start, building something where a quiet bug becomes a very loud problem, or up
+          Hiring interns or co-ops for 2027, building something where a quiet bug becomes a very loud problem, or up
           for a debate on F1 strategy? I&apos;d love to hear from you.
         </p>
         <div className="contact-actions">
@@ -42,7 +42,7 @@ export default function Footer() {
             Resume
           </a>
         </div>
-        <p className="contact-meta">Based in Ontario, Canada &middot; Open to new grad roles from May 2027</p>
+        <p className="contact-meta">Based in Ontario, Canada &middot; Open to 2027 internships and co-ops</p>
         <p className="footer-copyright">&copy; 2026 Harmanpreet Singh Sagar</p>
       </div>
     </footer>
