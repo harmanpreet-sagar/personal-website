@@ -9,6 +9,7 @@ interface ExperienceItem {
   description: string
   metrics: Array<{ value: string; label: string }>
   logo?: string
+  caseStudyUrl?: string
 }
 
 const experiences: ExperienceItem[] = [
@@ -49,11 +50,12 @@ const experiences: ExperienceItem[] = [
     company: 'Develop for Good',
     logo: '/images/logos/official/dfg.webp',
     date: 'May 2026 — Aug 2026',
-    description: 'Recommended Webflow so a nonprofit with no technical staff could maintain its own site, then built 3 of its 8 pages from Figma and wrote the handoff docs.',
+    description: 'Worked with The Village at Glencliff, a Nashville nonprofit with no technical staff. Recommended Webflow so they could maintain their own site, then built 3 of its 8 pages from Figma and wrote the handoff docs.',
     metrics: [
       { value: '16', label: 'week client engagement' },
       { value: '3 of 8', label: 'site pages built' }
-    ]
+    ],
+    caseStudyUrl: '/projects/village-at-glencliff'
   },
   {
     role: 'System Architecture & Modelling Intern',
@@ -164,6 +166,11 @@ export default function Experience() {
                     </div>
                   ))}
                 </div>
+              )}
+              {exp.caseStudyUrl && (
+                <a href={exp.caseStudyUrl} className="project-link-btn project-link-github experience-case-study">
+                  Read the case study &rarr;
+                </a>
               )}
             </div>
           </div>

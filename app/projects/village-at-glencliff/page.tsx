@@ -31,11 +31,11 @@ export default function GlencliffCaseStudy() {
       <BackgroundElements />
       <header className="cs-topbar">
         <a href="/" className="logo">Harmanpreet Singh Sagar</a>
-        <a href="/#projects" className="cs-back">&larr; All projects</a>
+        <a href="/#experience" className="cs-back">&larr; Experience</a>
       </header>
 
       <main className="container cs">
-        <p className="cs-kicker">Case study &middot; The Village at Glencliff &middot; Develop for Good, Summer 2026</p>
+        <p className="cs-kicker">Case study &middot; Develop for Good &middot; Web Developer, Summer 2026</p>
         <h1 className="cs-title">A website that has to work after the developers leave</h1>
         <p className="cs-lede">
           The Village at Glencliff (TVG) is a nonprofit in Nashville that gives people without a home a safe
@@ -138,7 +138,7 @@ export default function GlencliffCaseStudy() {
         </section>
 
         <div className="cs-actions cs-actions-end">
-          <a href="/#projects" className="project-link-btn project-link-github">&larr; Back to all projects</a>
+          <a href="/#experience" className="project-link-btn project-link-github">&larr; Back to experience</a>
         </div>
       </main>
       <Footer />

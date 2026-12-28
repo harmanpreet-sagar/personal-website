@@ -152,24 +152,6 @@ interface Project {
       caseStudyUrl: '/projects/hdfs-log-anomaly'
     },
     {
-      title: 'The Village at Glencliff',
-      summary: 'New website for a Nashville nonprofit that houses people recovering after a hospital stay. I recommended Webflow so its staff could run the site without a developer, then built 3 of the 8 main pages from Figma.',
-      image: '/images/projects/tvg-contact.webp',
-      imageAlt: 'Contact Us page built for The Village at Glencliff, with buttons to the FAQs and referrals above a contact form',
-      imageFit: 'cover',
-      imagePosition: 'top',
-      subtitle: 'Nonprofit Client Website (Develop for Good)',
-      description: 'A 16-week client engagement through Develop for Good. I compared custom code, WordPress, Wix and Webflow, recommended Webflow because the client has no technical staff, built the About Us, Referrals and Contact Us pages from Figma for desktop, tablet and mobile, and wrote step-by-step Notion guides so staff can edit them. Handed off to the client in August 2026.',
-      highlights: [
-        { value: '3 of 8', label: 'main pages built' },
-        { value: '4', label: 'build options compared' },
-        { value: '~10', label: 'people in user testing' }
-      ],
-      tech: ['Webflow', 'Webflow CMS', 'Custom CSS', 'Figma', 'Notion', 'Microsoft Forms'],
-      emoji: '🏡',
-      caseStudyUrl: '/projects/village-at-glencliff'
-    },
-    {
       title: 'SCEMAS',
       summary: 'Live monitoring for city air, noise and climate data. I led a team of five and built the alert rules from database to screen, role-based access, encrypted sensor messaging and the deployment pipeline.',
       image: '/images/projects/scemas-dashboard.webp',

@@ -3087,3 +3087,8 @@ html {
 .cs-section .cs-figure + ul {
   margin-top: 1.5rem;
 }
+
+/* Case study link inside an experience entry */
+.experience-case-study {
+  margin-top: 1rem;
+}
